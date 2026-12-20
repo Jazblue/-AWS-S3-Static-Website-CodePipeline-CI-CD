@@ -12,9 +12,12 @@ Parameters:
     Default: main
     Description: Branch to track
   GitHubToken:
-    Type: String
-    NoEcho: true
-    Description: GitHub personal access token
+      Type: String
+      NoEcho: true
+      Description: GitHub personal access token
+  GitHubOwner:
+      Type: String
+      Description: GitHub owner or organization name
 
 Resources:
 
@@ -58,7 +61,7 @@ Resources:
       Name: !Sub "${AWS::StackName}-build"
       Source:
         Type: GITHUB
-        Location: !Sub "https://github.com/yourusername/${GitHubRepoName}.git"
+        Location: !Sub "https://github.com/${GitHubOwner}/${GitHubRepoName}.git"
         BuildSpec: |
           version: 0.2
           phases:
